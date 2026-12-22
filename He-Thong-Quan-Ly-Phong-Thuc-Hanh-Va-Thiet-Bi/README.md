@@ -1,80 +1,39 @@
-# 💻 HỆ THỐNG QUẢN LÝ PHÒNG THỰC HÀNH VÀ THIẾT BỊ
-*(Lab & Equipment Management System)*
+# Hệ thống Quản lý Phòng thực hành & Thiết bị (HNMU - CNTTD2025A)
 
-> **Đề tài số 04** – Đồ án môn học Lập trình Web (PHP & MySQL)  
-> **Repository:** `He-Thong-Quan-Ly-Phong-Thuc-Hanh-Va-Thiet-Bi`
+## 1. Các Form chính & Wireframe thống nhất
+Giao diện dùng chung bố cục **2 cột tối giản** (Header có logo ĐH Thủ đô Hà Nội + Cột trái thông tin/hướng dẫn + Cột phải Card Form):
+- **F01** (`form1_dangky_phong.php`): Đăng ký mượn phòng thực hành
+- **F02** (`form2_bao_hong.php`): Báo cáo sự cố thiết bị phòng máy
+- **F03** (`form3_them_thietbi.php`): Quản lý thêm thiết bị mới
+- **F04** (`form4_muon_tra.php`): Phiếu mượn trả thiết bị
+- **F05** (`form5_danh_gia.php`): Đánh giá & Phản hồi chất lượng phòng
+- **Module tích hợp nhóm** (`team_integration/bao_hong_nhom.php`): Form báo hỏng chuẩn hóa để gắn trực tiếp vào dự án nhóm.
 
----
+## 2. Quy tắc Validation & Nghiệp vụ
+- **An toàn chung:** Chuẩn hóa chuỗi (`normalize_text`), chống XSS (`htmlspecialchars` UTF-8), chống CSRF bằng session token, báo lỗi ngay dưới từng trường và giữ nguyên dữ liệu hợp lệ khi form lỗi.
+- **Validation trường:** Kiểm tra bắt buộc, độ dài chuỗi (mb_strlen UTF-8), regex cho Mã SV/CB & Mã thiết bị/Mã tài sản, định dạng ngày `Y-m-d`, `FILTER_VALIDATE_INT` cho số lượng (`1..100`), `FILTER_VALIDATE_EMAIL` cho email (tùy chọn).
+- **Quy tắc nghiệp vụ (`includes/business_rules.php`):**
+  - `BR-01`: Chặn trùng phòng + ngày + ca học.
+  - `BR-02`: Giới hạn tối đa 20 thiết bị/phiếu mượn.
+  - `BR-03`: Chặn trùng mã tài sản trong phiên.
+  - `BR-04`: Sự cố mức Khẩn cấp yêu cầu mô tả >= 20 ký tự.
+- **Lưu trữ hiện tại:** `$_SESSION` (chưa yêu cầu CSDL).
 
-## 👥 Danh sách thành viên nhóm
+## 3. Route dự kiến
+| Route | Method | Chức năng | File hiện tại |
+| :--- | :--- | :--- | :--- |
+| `/labs/booking` | GET, POST | Đăng ký mượn phòng | `form1_dangky_phong.php` |
+| `/equipment/incidents` | GET, POST | Báo cáo sự cố thiết bị | `form2_bao_hong.php` |
+| `/equipment/create` | GET, POST | Thêm thiết bị mới | `form3_them_thietbi.php` |
+| `/equipment/loans` | GET, POST | Phiếu mượn trả thiết bị | `form4_muon_tra.php` |
+| `/labs/feedback` | GET, POST | Đánh giá & phản hồi | `form5_danh_gia.php` |
+| `/team/incidents/submit` | POST | Tích hợp báo hỏng nhóm | `team_integration/bao_hong_nhom.php` |
 
-| STT | Họ và tên | Mã sinh viên | Lớp | Vai trò / Nhiệm vụ |
-| :-: | :--- | :---: | :---: | :--- |
-| 1 | *Trần Thành Tài* | *225002035* | *CNTTD2025A* | Nhóm trưởng, thiết kế CSDL & phân quyền |
-| 2 | *Phạm Tiến Thành* | *225002037* | *CNTTD2025A* | Quản lý phòng thực hành & lịch đăng ký |
-| 3 | *Trần Tuấn Vương* | *225002058* | *CNTTD2025A* | Quản lý danh mục & trạng thái thiết bị |
-| 4 | *Phạm Văn Nhật* | *225002020* | *CNTTD2025A* | Chức năng mượn/trả & báo hỏng thiết bị |
-| 5 | *Bùi Quang Anh* | *225001968* | *CNTTD2025A* | Giao diện người dùng (UI/UX) & báo cáo thống kê |
-
----
-
-## 📝 Giới thiệu đề tài
-
-**Hệ thống Quản lý Phòng thực hành và Thiết bị** là ứng dụng web hỗ trợ nhà trường, giảng viên và cán bộ quản lý phòng máy theo dõi, điều phối việc sử dụng phòng thực hành cũng như kiểm kê tình trạng trang thiết bị theo thời gian thực.
-
-Hệ thống giúp giảm thiểu tình trạng trùng lịch phòng học, thất thoát thiết bị và chậm trễ trong việc tiếp nhận, xử lý sự cố kỹ thuật.
-
----
-
-## ✨ Chức năng chính
-
-### 1. Phân quyền & Tài khoản
-* Đăng nhập, đăng xuất, đổi mật khẩu và quản lý hồ sơ cá nhân.
-* Phân quyền người dùng theo vai trò: **Quản trị viên (Admin)**, **Cán bộ quản lý phòng máy**, **Giảng viên / Sinh viên**.
-
-### 2. Quản lý Phòng thực hành
-* Thêm, sửa, xóa, tìm kiếm thông tin phòng máy (mã phòng, tên phòng, vị trí, sức chứa).
-* Cập nhật trạng thái phòng: *Sẵn sàng*, *Đang sử dụng*, *Đang bảo trì*.
-* Đăng ký và duyệt lịch sử dụng phòng thực hành theo ca/tiết học, tự động kiểm tra trùng lịch.
-
-### 3. Quản lý Thiết bị
-* Quản lý danh mục thiết bị theo từng phòng (máy tính, máy chiếu, điều hòa, thiết bị mạng...).
-* Theo dõi thông số kỹ thuật, ngày nhập, thời hạn bảo hành và trạng thái hoạt động (*Tốt*, *Hỏng*, *Đang sửa chữa*).
-
-### 4. Mượn / Trả & Báo cáo sự cố
-* Tạo phiếu mượn – trả thiết bị kèm ghi nhận tình trạng trước và sau khi sử dụng.
-* Gửi phiếu báo hỏng thiết bị trực tiếp theo số máy/mã thiết bị để kỹ thuật viên xử lý.
-
-### 5. Thống kê & Báo cáo
-* Thống kê tổng số lượng thiết bị theo tình trạng hoạt động và tần suất sử dụng phòng thực hành.
-* Xuất danh sách thiết bị và lịch sử bảo trì.
-
----
-
-## 🛠️ Công nghệ sử dụng
-
-* **Ngôn ngữ Backend:** PHP 8.x
-* **Cơ sở dữ liệu:** MySQL / MariaDB
-* **Frontend:** HTML5, CSS3, JavaScript (Bootstrap 5)
-* **Môi trường phát triển:** XAMPP (Apache + MySQL), Visual Studio Code, Git / GitHub
-
----
-
-## 📂 Cấu trúc thư mục dự án
-
-```text
-He-Thong-Quan-Ly-Phong-Thuc-Hanh-Va-Thiet-Bi/
-├── assets/                 # Chứa file tĩnh (CSS, JS, hình ảnh)
-│   ├── css/
-│   ├── js/
-│   └── images/
-├── config/                 # Cấu hình kết nối cơ sở dữ liệu (db.php)
-├── database/               # File script khởi tạo CSDL (.sql)
-├── includes/               # Các thành phần dùng chung (header, sidebar, footer)
-├── modules/                # Các module chức năng chính
-│   ├── auth/               # Đăng nhập, đăng xuất, phân quyền
-│   ├── phong_thuc_hanh/    # CRUD phòng máy & lịch đăng ký
-│   ├── thiet_bi/           # CRUD thiết bị & kiểm kê
-│   └── su_co/              # Báo hỏng & lịch sử bảo trì
-├── index.php               # Trang chủ / Bảng điều khiển (Dashboard)
-└── README.md               # Tài liệu hướng dẫn dự án
+## 4. Phân công thành viên (Lớp CNTTD2025A)
+| STT | Họ và tên | MSSV | Nhiệm vụ chính |
+| :--- | :--- | :--- | :--- |
+| 1 | Trần Thành Tài | 225002035 | Thiết kế wireframe, code 5 form PHP, validation, CSRF/XSS, `routes.php`, `business_rules.php`, tích hợp `bao_hong_nhom.php` |
+| 2 | Phạm Tiến Thành | 225002037 | Rà soát luồng đăng ký phòng & quy tắc nghiệp vụ `BR-01` (trùng ca học) |
+| 3 | Trần Tuấn Vương | 225002058 | Đối chiếu danh mục thiết bị, mã tài sản & quy tắc `BR-03` |
+| 4 | Phạm Văn Nhật | 225002020 | Kiểm thử ca đúng / thiếu / sai định dạng / XSS và hoàn thiện `README.md` |
+| 5 | Bùi Quang Anh | 225001968 | Tích hợp route vào repo nhóm và kiểm tra đồng bộ Git |
