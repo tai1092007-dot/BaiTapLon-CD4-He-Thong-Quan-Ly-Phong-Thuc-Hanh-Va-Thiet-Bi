@@ -37,3 +37,19 @@ Giao diện dùng chung bố cục **2 cột tối giản** (Header có logo ĐH
 | 3 | Trần Tuấn Vương | 225002058 | Đối chiếu danh mục thiết bị, mã tài sản & quy tắc `BR-03` |
 | 4 | Phạm Văn Nhật | 225002020 | Kiểm thử ca đúng / thiếu / sai định dạng / XSS và hoàn thiện `README.md` |
 | 5 | Bùi Quang Anh | 225001968 | Tích hợp route vào repo nhóm và kiểm tra đồng bộ Git |
+##WIREFRAME
++-------------------------------------------------------------------+
+| [Logo HNMU] ĐH THỦ ĐÔ HÀ NỘI | Phòng | Báo hỏng | TB | Mượn | ĐG |
++-------------------------------------------------------------------+
+|                                |  +-----------------------------+ |
+|  TIÊU ĐỀ FORM (H1 lớn)         |  | Nhãn trường 1 *             | |
+|  Mô tả ngắn hướng dẫn nhập     |  | [ Input trắng bo góc      ] | |
+|                                |  | (Dòng lỗi đỏ nếu sai)       | |
+|  [Icon] Email hỗ trợ           |  | Nhãn trường 2 * | Trường 3  | |
+|  [Icon] 98 Dương Quảng Hàm     |  | [ Input ]       | [ Select] | |
+|  [Icon] (024) 3833-0708        |  | [ Textarea mô tả chi tiết ] | |
+|                                |  | [ Nút Submit đen bo tròn →] | |
+|                                |  +-----------------------------+ |
++-------------------------------------------------------------------+
+| DANH SÁCH BẢN GHI TRONG PHIÊN (Table: Dữ liệu | Badge | Nút Xóa)  |
++-------------------------------------------------------------------+
