@@ -72,7 +72,7 @@ include 'includes/header.php';
     <div class="meta-list">
         <div class="meta-item"><span class="meta-icon">✉</span><span>kythuat.lab@hnmu.edu.vn</span></div>
         <div class="meta-item"><span class="meta-icon">📍</span><span>Phòng Quản trị Thiết bị - Số 98 Dương Quảng Hàm, Cầu Giấy, Hà Nội</span></div>
-        <div class="meta-item"><span class="meta-icon">📞</span><span>Hotline: (024) 3833-0708 (Máy lẻ 105)</span></div>
+        <div class="meta-item"><span class="meta-icon">📞</span><span>Hotline: 0396238323 (Máy lẻ 105)</span></div>
     </div>
 </section>
 
