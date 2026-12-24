@@ -32,12 +32,14 @@ Giao diện dùng chung bố cục **2 cột tối giản** (Header có logo ĐH
 ## 4. Phân công thành viên (Lớp CNTTD2025A)
 | STT | Họ và tên | MSSV | Nhiệm vụ chính |
 | :--- | :--- | :--- | :--- |
-| 1 | Trần Thành Tài | 225002035 | Thiết kế wireframe, code 5 form PHP, validation, CSRF/XSS, `routes.php`, `business_rules.php`, tích hợp `bao_hong_nhom.php` |
-| 2 | Phạm Tiến Thành | 225002037 | Rà soát luồng đăng ký phòng & quy tắc nghiệp vụ `BR-01` (trùng ca học) |
-| 3 | Trần Tuấn Vương | 225002058 | Đối chiếu danh mục thiết bị, mã tài sản & quy tắc `BR-03` |
-| 4 | Phạm Văn Nhật | 225002020 | Kiểm thử ca đúng / thiếu / sai định dạng / XSS và hoàn thiện `README.md` |
-| 5 | Bùi Quang Anh | 225001968 | Tích hợp route vào repo nhóm và kiểm tra đồng bộ Git |
-##WIREFRAME
+| 1 | Trần Thành Tài | 225002035 | Form 1:dangky-phong |
+| 2 | Phạm Tiến Thành | 225002037 | Form 2:Bao hong-... |
+| 3 | Trần Tuấn Vương | 225002058 | Form 3: Thiết bị |
+| 4 | Phạm Văn Nhật | 225002020 | Form 4:Mượn trả |
+| 5 | Bùi Quang Anh | 225001968 | Form 5: Đánh Giá |
+
+
+## WIREFRAME
 +-------------------------------------------------------------------+
 | [Logo HNMU] ĐH THỦ ĐÔ HÀ NỘI | Phòng | Báo hỏng | TB | Mượn | ĐG |
 +-------------------------------------------------------------------+
