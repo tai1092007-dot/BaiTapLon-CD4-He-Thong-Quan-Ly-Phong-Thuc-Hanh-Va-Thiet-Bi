@@ -34,8 +34,8 @@ Giao diện dùng chung bố cục **2 cột tối giản** (Header có logo ĐH
 | :--- | :--- | :--- | :--- |
 | 1 | Trần Thành Tài | 225002035 | Form 1:dangky-phong |
 | 2 | Phạm Tiến Thành | 225002037 | Form 2:Bao hong-... |
-| 3 | Trần Tuấn Vương | 225002058 | Form 3: Thiết bị |
-| 4 | Phạm Văn Nhật | 225002020 | Form 4:Mượn trả |
+| 3 | Phạm Văn Nhật | 225002020 | Form 3: Thiết bị |
+| 4 | Trần Tuấn Vương | 225002058 | Form 4:Mượn trả |
 | 5 | Bùi Quang Anh | 225001968 | Form 5: Đánh Giá |
 
 
