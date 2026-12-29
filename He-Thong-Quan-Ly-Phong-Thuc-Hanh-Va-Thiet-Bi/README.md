@@ -55,3 +55,6 @@ Giao diện dùng chung bố cục **2 cột tối giản** (Header có logo ĐH
 +-------------------------------------------------------------------+
 | DANH SÁCH BẢN GHI TRONG PHIÊN (Table: Dữ liệu | Badge | Nút Xóa)  |
 +-------------------------------------------------------------------+
+##
+<img width="1576" height="760" alt="image" src="https://github.com/user-attachments/assets/ebec049e-3ca5-489f-b6fc-58980e865437" />
+
